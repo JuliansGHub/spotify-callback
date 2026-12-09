@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<meta name="viewport" content="width=device-width">
+<p id="msg">Opening Shortcuts…</p>
+<script>
+var q = new URLSearchParams(location.search);
+var code = q.get('code');
+if (code) {
+  location = 'shortcuts://run-shortcut?name=' + encodeURIComponent('Save to Favorites Setup') +
+    '&input=text&text=' + encodeURIComponent('spotifycode=' + code);
+} else {
+  document.getElementById('msg').textContent =
+    'Spotify did not send a code (' + (q.get('error') || 'unknown') + '). Run the shortcut again.';
+}
+</script>
